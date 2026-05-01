@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>错题分析本 · 高考复习</title>
+  <style>
+    :root {
+      --bg: #f7f4ea;
+      --paper: rgba(255, 251, 242, 0.92);
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: rgba(31, 41, 55, 0.12);
+      --accent: #d94f2b;
+      --accent-soft: rgba(217, 79, 43, 0.12);
+      --math: #2b6cb0;
+      --chinese: #c05621;
+      --english: #2f855a;
+      --physics: #805ad5;
+      --chemistry: #dd6b20;
+      --geo: #b7791f;
+      --shadow: 0 20px 60px rgba(64, 44, 14, 0.12);
+      --panel-shadow: 0 16px 40px rgba(64, 44, 14, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(217, 79, 43, 0.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(43, 108, 176, 0.16), transparent 28%),
+        linear-gradient(135deg, #efe8d7, #f8f5ec 42%, #efe4cd 100%);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image:
+        linear-gradient(rgba(31, 41, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31, 41, 55, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .page {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--paper);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -40% auto;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(217, 79, 43, 0.18), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 24px;
+      padding: 28px;
+      align-items: stretch;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      width: fit-content;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 4vw, 4rem);
+      line-height: 1.05;
+      font-weight: 700;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 40em;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(31, 41, 55, 0.08);
+      border-radius: 18px;
+      padding: 14px 16px;
+      backdrop-filter: blur(8px);
+      transform: translateY(16px);
+      opacity: 0;
+      animation: rise 0.7s ease forwards;
+    }
+
+    .metric:nth-child(2) { animation-delay: 0.12s; }
+    .metric:nth-child(3) { animation-delay: 0.24s; }
+
+    .metric strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .focus-card {
+      background: linear-gradient(160deg, rgba(31, 41, 55, 0.95), rgba(53, 32, 19, 0.92)), #222;
+      color: #fff8ee;
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .focus-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.3rem;
+    }
+
+    .focus-card p {
+      margin: 0;
+      color: rgba(255, 248, 238, 0.76);
+      line-height: 1.8;
+    }
+
+    .focus-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .focus-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .focus-item span:last-child {
+      font-size: 0.88rem;
+      color: rgba(255, 248, 238, 0.68);
+    }
+
+    /* ── Toolbar ── */
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 251, 242, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: 0 10px 30px rgba(64, 44, 14, 0.08);
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-wrap input {
+      border: 0;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      color: var(--ink);
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .toolbar-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(255, 251, 242, 0.88);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .chip.active, .chip:hover {
+      background: var(--ink);
+      color: #fff8ee;
+      border-color: var(--ink);
+    }
+
+    .primary-btn, .ghost-btn, .small-btn, .icon-btn {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font: inherit;
+      cursor: pointer;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .primary-btn {
+      background: var(--ink);
+      color: #fff8ee;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+    }
+
+    .primary-btn.accent {
+      background: var(--accent);
+    }
+
+    .ghost-btn {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+      border-color: rgba(31, 41, 55, 0.12);
+      padding: 10px 18px;
+      font-size: 0.92rem;
+    }
+
+    .small-btn {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      background: transparent;
+      color: var(--accent);
+      border-color: rgba(217, 79, 43, 0.24);
+    }
+
+    .small-btn.danger {
+      color: #9b2c2c;
+      border-color: rgba(155, 44, 44, 0.24);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 251, 242, 0.88);
+      border-color: var(--line);
+      font-size: 1.2rem;
+    }
+
+    /* ── Stats Row ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .panel {
+      background: var(--paper);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      box-shadow: var(--panel-shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 20px 22px 14px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.08);
+    }
+
+    .panel-titleline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .panel h2 { margin: 0; font-size: 1.35rem; }
+
+    .panel p { margin: 0; color: var(--muted); line-height: 1.75; }
+
+    .panel-body {
+      padding: 18px 22px 22px;
+    }
+
+    /* ── Bar Chart ── */
+    .bar-chart {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 60px 1fr 40px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .bar-label {
+      font-size: 0.92rem;
+      text-align: right;
+    }
+
+    .bar-track {
+      height: 22px;
+      background: rgba(31, 41, 55, 0.06);
+      border-radius: 11px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 11px;
+      transition: width 0.5s ease;
+    }
+
+    .bar-count {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* ── Reason Pills Stats ── */
+    .reason-stats {
+      display: grid;
+      gap: 10px;
+    }
+
+    .reason-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 14px;
+      border: 1px solid rgba(31, 41, 55, 0.06);
+    }
+
+    .reason-row .count {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* ── Mistake List ── */
+    .mistake-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mistake-cards {
+      display: grid;
+      gap: 14px;
+      max-height: 800px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .mistake-card {
+      border: 1px solid rgba(31, 41, 55, 0.08);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.68);
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+      transition: 0.2s;
+    }
+
+    .mistake-card:hover {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 30px rgba(64, 44, 14, 0.1);
+    }
+
+    .mistake-card.mastered {
+      opacity: 0.55;
+    }
+
+    .mistake-card.mastered .mistake-title {
+      text-decoration: line-through;
+    }
+
+    .mistake-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .mistake-title {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .mistake-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .pill.subject {
+      color: #fff;
+    }
+
+    .pill.default {
+      background: rgba(31, 41, 55, 0.08);
+    }
+
+    .mistake-body {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mistake-field {
+      display: grid;
+      gap: 4px;
+    }
+
+    .mistake-field .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .mistake-field .value {
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .answer-wrong { color: #c53030; }
+    .answer-correct { color: #2f855a; }
+
+    .mistake-image {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid rgba(31, 41, 55, 0.08);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .mistake-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mistake-date {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 55, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--paper);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow);
+      width: min(640px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      padding: 28px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .modal h2 { margin: 0; font-size: 1.4rem; }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label.field {
+      display: grid;
+      gap: 6px;
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid rgba(31, 41, 55, 0.12);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.7);
+      outline: none;
+      resize: vertical;
+    }
+
+    .field textarea { min-height: 80px; }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* ── AI Panel ── */
+    .ai-panel {
+      margin-top: 24px;
+    }
+
+    .ai-result {
+      padding: 18px 22px 22px;
+      line-height: 1.85;
+    }
+
+    .ai-result h3 { margin: 0 0 12px; font-size: 1.1rem; }
+
+    .ai-result ul { margin: 0; padding-left: 20px; }
+    .ai-result li + li { margin-top: 6px; }
+
+    .ai-placeholder {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    .api-key-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .api-key-row input {
+      flex: 1;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes rise { to { transform: translateY(0); opacity: 1; } }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: rgba(255, 251, 242, 0.72);
+      border: 1px dashed rgba(31, 41, 55, 0.16);
+      border-radius: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff8ee;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      z-index: 200;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; }
+
+    /* ── Tabs in AI panel ── */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.08);
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .tab {
+      padding: 10px 18px;
+      border: none;
+      background: transparent;
+      font: inherit;
+      font-size: 0.92rem;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      margin-bottom: -1px;
+    }
+
+    .tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner, .toolbar, .stats-row {
+        grid-template-columns: 1fr;
+      }
+      .toolbar-left { flex-direction: column; }
+    }
+
+    @media (max-width: 640px) {
+      .page { width: min(100% - 20px, 1100px); padding-top: 18px; }
+      .hero-inner { padding-left: 16px; padding-right: 16px; }
+      .hero-metrics { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      h1 { font-size: 2.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div>
+            <span class="eyebrow">MISTAKE ANALYSIS SYSTEM</span>
+            <h1>错题分析本</h1>
+            <p>录入、归类、分析你的每一道错题。支持图片拍照上传、JSON 批量导入导出，以及 AI 智能诊断薄弱环节。</p>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong id="totalMistakes">0</strong>
+              <span>错题总数</span>
+            </div>
+            <div class="metric">
+              <strong id="weekMistakes">0</strong>
+              <span>本周新增</span>
+            </div>
+            <div class="metric">
+              <strong id="weakestSubject">-</strong>
+              <span>最薄弱学科</span>
+            </div>
+          </div>
+        </div>
+        <aside class="focus-card">
+          <div>
+            <h2>今日复习建议</h2>
+            <p id="focusAdvice">录入更多错题后，AI 将根据你的错题分布生成个性化复习建议。</p>
+          </div>
+          <div class="focus-list" id="focusList">
+            <div class="focus-item">
+              <span>开始录入错题</span>
+              <span>→</span>
+            </div>
+            <div class="focus-item">
+              <span>导入已有错题数据</span>
+              <span>→</span>
+            </div>
+            <div class="focus-item">
+              <span>让 AI 帮你诊断</span>
+              <span>→</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ═══════════ TOOLBAR ═══════════ -->
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <label class="search-wrap" aria-label="搜索错题">
+          <span>检索</span>
+          <input id="searchInput" type="text" placeholder="搜索题目、知识点、错因...">
+        </label>
+        <div class="chips" id="subjectChips">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="语文">语文</button>
+          <button class="chip" data-filter="数学">数学</button>
+          <button class="chip" data-filter="英语">英语</button>
+          <button class="chip" data-filter="物理">物理</button>
+          <button class="chip" data-filter="化学">化学</button>
+          <button class="chip" data-filter="地理">地理</button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <button class="primary-btn accent" id="addMistakeBtn">＋ 录入错题</button>
+        <button class="ghost-btn" id="exportBtn">导出 JSON</button>
+        <label class="ghost-btn" style="cursor:pointer;">
+          导入 JSON
+          <input type="file" id="importFile" accept=".json" style="display:none;">
+        </label>
+      </div>
+    </section>
+
+    <!-- ═══════════ STATS ═══════════ -->
+    <section class="stats-row">
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-titleline"><h2>各学科错题分布</h2></div>
+        </div>
+        <div class="panel-body">
+          <div class="bar-chart" id="subjectChart"></div>
+        </div>
+      </article>
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-titleline"><h2>错因类型分布</h2></div>
+        </div>
+        <div class="panel-body">
+          <div class="reason-stats" id="reasonStats"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ═══════════ MISTAKE LIST ═══════════ -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-titleline">
+          <h2>错题列表</h2>
+          <span class="mistake-date" id="listCount">共 0 道</span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="mistake-cards" id="mistakeCards"></div>
+        <div class="empty-state" id="emptyState">还没有录入错题，点击「＋ 录入错题」开始。</div>
+      </div>
+    </section>
+
+    <!-- ═══════════ AI ANALYSIS ═══════════ -->
+    <section class="panel ai-panel">
+      <div class="panel-header">
+        <div class="panel-titleline">
+          <h2>AI 诊断分析</h2>
+          <span style="font-size:0.85rem;color:var(--muted);" id="aiProviderLabel">选择 AI 引擎</span>
+        </div>
+        <p>AI 会读取你所有的错题数据，分析薄弱知识点、常见错因模式，并给出针对性复习建议。</p>
+      </div>
+      <div class="panel-body">
+        <div class="api-key-row" style="margin-bottom:10px;">
+          <select id="aiProvider" style="border:1px solid rgba(31,41,55,0.12);border-radius:14px;padding:10px 14px;font:inherit;background:rgba(255,255,255,0.7);outline:none;">
+            <option value="deepseek">DeepSeek</option>
+            <option value="anthropic">Anthropic (Claude)</option>
+          </select>
+          <input id="apiKeyInput" type="password" placeholder="输入 API Key，仅存本地" style="flex:1;">
+          <button class="small-btn" id="saveApiKeyBtn">保存 Key</button>
+          <button class="small-btn" id="clearApiKeyBtn" style="border-color:rgba(155,44,44,0.24);color:#9b2c2c;">清除</button>
+        </div>
+        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 14px;" id="apiKeyNote">
+          API Key 仅保存在浏览器 localStorage 中，不会上传到任何服务器。
+          <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener" id="apiKeyLink">获取 DeepSeek API Key →</a>
+        </p>
+        <div class="tabs">
+          <button class="tab active" data-tab="diagnosis">综合诊断</button>
+          <button class="tab" data-tab="weakness">薄弱知识点</button>
+          <button class="tab" data-tab="plan">复习计划</button>
+        </div>
+        <div class="ai-result" id="aiResult">
+          <div class="ai-placeholder">
+            录入错题后，点击下方按钮让 AI 帮你分析诊断。<br>
+            <button class="primary-btn" id="runAiBtn" style="margin-top:16px;">开始 AI 分析</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note" style="margin-top:22px;color:var(--muted);text-align:center;font-size:0.92rem;">
+      所有数据保存在浏览器本地 · 支持 JSON 导入导出备份 · AI 分析支持 DeepSeek / Anthropic
+    </p>
+  </main>
+
+  <!-- ═══════════ MODAL ═══════════ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="panel-titleline">
+        <h2 id="modalTitle">录入新错题</h2>
+        <button class="small-btn" id="closeModalBtn">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="field">
+            <span>学科</span>
+            <select id="formSubject">
+              <option>语文</option><option>数学</option><option>英语</option>
+              <option>物理</option><option>化学</option><option>地理</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>错因分类</span>
+            <select id="formReason">
+              <option>审题失误</option><option>概念不清</option><option>计算失误</option>
+              <option>步骤不完整</option><option>表达不规范</option><option>知识盲区</option>
+              <option>时间不够</option><option>粗心</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>题目标题</span>
+          <input id="formTitle" type="text" placeholder="例如：导数单调区间判断">
+        </label>
+        <label class="field">
+          <span>知识点</span>
+          <input id="formTopic" type="text" placeholder="例如：导数、函数零点、电场力做功">
+        </label>
+        <div class="form-row">
+          <label class="field">
+            <span>你的答案（错误答案）</span>
+            <input id="formYourAnswer" type="text" placeholder="你当时写的是什么">
+          </label>
+          <label class="field">
+            <span>正确答案</span>
+            <input id="formCorrectAnswer" type="text" placeholder="正确答案是什么">
+          </label>
+        </div>
+        <label class="field">
+          <span>复盘分析</span>
+          <textarea id="formAnalysis" placeholder="为什么做错了？正确的思路是什么？下次遇到同类题应该怎么做？"></textarea>
+        </label>
+        <label class="field">
+          <span>题目截图（可选）</span>
+          <input id="formImage" type="file" accept="image/*">
+        </label>
+        <div class="form-actions">
+          <button class="ghost-btn" id="cancelModalBtn">取消</button>
+          <button class="primary-btn" id="saveModalBtn">保存错题</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ IMAGE LIGHTBOX ═══════════ -->
+  <div class="modal-overlay" id="lightboxOverlay" style="background:rgba(31,41,55,0.85);" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" style="max-width:90vw;max-height:90vh;border-radius:16px;object-fit:contain;" src="">
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ── Constants ── */
+    const STORAGE_KEY = "gaokao-mistake-v2";
+    const AI_CACHE_KEY = "gaokao-ai-cache-v2";
+    const SUBJECTS = ["语文", "数学", "英语", "物理", "化学", "地理"];
+    const SUBJECT_COLORS = {
+      "语文": "#c05621", "数学": "#2b6cb0", "英语": "#2f855a",
+      "物理": "#805ad5", "化学": "#dd6b20", "地理": "#b7791f"
+    };
+
+    /* ── State ── */
+    let mistakes = loadMistakes();
+    let editingId = null;
+    let activeFilter = "all";
+    let activeTab = "diagnosis";
+
+    /* ── DOM refs ── */
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+
+    /* ── Persistence ── */
+    function loadMistakes() {
+      try { const d = localStorage.getItem(STORAGE_KEY); return d ? JSON.parse(d) : []; }
+      catch (_) { return []; }
+    }
+
+    function saveMistakes() { localStorage.setItem(STORAGE_KEY, JSON.stringify(mistakes)); }
+
+    /* ── Toast ── */
+    function toast(msg) {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    /* ── Format date ── */
+    function fmtDate(ts) {
+      const d = new Date(ts);
+      return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`;
+    }
+
+    function isThisWeek(ts) {
+      const now = new Date();
+      const d = new Date(ts);
+      const startOfWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay() + 1);
+      return d >= startOfWeek;
+    }
+
+    /* ── Render all ── */
+    function renderAll() {
+      renderStats();
+      renderSubjectChart();
+      renderReasonStats();
+      renderMistakeCards();
+      renderHeroMetrics();
+    }
+
+    /* ── Hero metrics ── */
+    function renderHeroMetrics() {
+      $("#totalMistakes").textContent = mistakes.length;
+      const thisWeek = mistakes.filter(m => isThisWeek(m.id)).length;
+      $("#weekMistakes").textContent = thisWeek;
+
+      const bySubject = {};
+      mistakes.forEach(m => { bySubject[m.subject] = (bySubject[m.subject] || 0) + 1; });
+      let worst = "-";
+      let worstCount = 0;
+      for (const [s, c] of Object.entries(bySubject)) {
+        if (c > worstCount) { worst = s; worstCount = c; }
+      }
+      $("#weakestSubject").textContent = mistakes.length ? worst : "-";
+    }
+
+    /* ── Subject bar chart ── */
+    function renderSubjectChart() {
+      const container = $("#subjectChart");
+      const bySubject = {};
+      SUBJECTS.forEach(s => { bySubject[s] = 0; });
+      mistakes.forEach(m => { bySubject[m.subject] = (bySubject[m.subject] || 0) + 1; });
+      const max = Math.max(1, ...Object.values(bySubject));
+
+      container.innerHTML = SUBJECTS.map(s => {
+        const count = bySubject[s];
+        const pct = Math.round((count / max) * 100);
+        return `
+          <div class="bar-row">
+            <span class="bar-label">${s}</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%;background:${SUBJECT_COLORS[s]};"></div>
+            </div>
+            <span class="bar-count">${count}</span>
+          </div>`;
+      }).join("");
+    }
+
+    /* ── Reason stats ── */
+    function renderReasonStats() {
+      const container = $("#reasonStats");
+      const byReason = {};
+      mistakes.forEach(m => { byReason[m.reason] = (byReason[m.reason] || 0) + 1; });
+      const entries = Object.entries(byReason).sort((a, b) => b[1] - a[1]);
+
+      if (!entries.length) {
+        container.innerHTML = '<div style="text-align:center;color:var(--muted);padding:20px;">暂无数据</div>';
+        return;
+      }
+
+      container.innerHTML = entries.map(([reason, count]) => `
+        <div class="reason-row">
+          <span>${reason}</span>
+          <span class="count">${count} 道</span>
+        </div>`).join("");
+    }
+
+    /* ── Mistake cards ── */
+    function renderMistakeCards() {
+      const container = $("#mistakeCards");
+      const empty = $("#emptyState");
+      const keyword = $("#searchInput").value.trim().toLowerCase();
+
+      let filtered = mistakes;
+      if (activeFilter !== "all") {
+        filtered = filtered.filter(m => m.subject === activeFilter);
+      }
+      if (keyword) {
+        filtered = filtered.filter(m =>
+          m.title.toLowerCase().includes(keyword) ||
+          m.topic.toLowerCase().includes(keyword) ||
+          m.reason.toLowerCase().includes(keyword) ||
+          m.analysis.toLowerCase().includes(keyword) ||
+          m.yourAnswer.toLowerCase().includes(keyword) ||
+          m.correctAnswer.toLowerCase().includes(keyword)
+        );
+      }
+
+      $("#listCount").textContent = `共 ${filtered.length} 道`;
+      empty.style.display = filtered.length ? "none" : "block";
+      container.innerHTML = filtered.map(m => `
+        <article class="mistake-card ${m.mastered ? 'mastered' : ''}">
+          <div class="mistake-head">
+            <div>
+              <h3 class="mistake-title">${escHtml(m.title) || '无标题'}</h3>
+              <div class="mistake-meta">
+                <span class="pill subject" style="background:${SUBJECT_COLORS[m.subject] || '#555'}">${m.subject}</span>
+                <span class="pill default">${escHtml(m.topic)}</span>
+                <span class="pill default">${m.reason}</span>
+              </div>
+            </div>
+            <span class="mistake-date">${fmtDate(m.id)}</span>
+          </div>
+          <div class="mistake-body">
+            ${m.yourAnswer ? `<div class="mistake-field"><span class="label">你的答案</span><span class="value answer-wrong">${escHtml(m.yourAnswer)}</span></div>` : ''}
+            ${m.correctAnswer ? `<div class="mistake-field"><span class="label">正确答案</span><span class="value answer-correct">${escHtml(m.correctAnswer)}</span></div>` : ''}
+            ${m.analysis ? `<div class="mistake-field"><span class="label">复盘分析</span><span class="value">${escHtml(m.analysis)}</span></div>` : ''}
+          </div>
+          ${m.image ? `<img class="mistake-image" src="${m.image}" alt="题目截图" onclick="openLightbox('${m.image}')">` : ''}
+          ${m.aiAnalysis ? `<div class="mistake-field"><span class="label">AI 简评</span><span class="value" style="background:rgba(43,108,176,0.05);padding:8px 12px;border-radius:10px;display:block;">${escHtml(m.aiAnalysis)}</span></div>` : ''}
+          <div class="mistake-actions">
+            <button class="small-btn" data-action="aiAnalyze" data-id="${m.id}">${m.aiAnalysis ? '重新 AI 分析' : 'AI 分析此题'}</button>
+            <button class="small-btn" data-action="toggle" data-id="${m.id}">${m.mastered ? '标记未掌握' : '✓ 已掌握'}</button>
+            <button class="small-btn" data-action="edit" data-id="${m.id}">编辑</button>
+            <button class="small-btn danger" data-action="delete" data-id="${m.id}">删除</button>
+          </div>
+        </article>`).join("");
+    }
+
+    function escHtml(s) {
+      const d = document.createElement("div");
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    /* ── Stats render (alias) ── */
+    function renderStats() {} // kept for compat; real work in individual fns
+
+    /* ── Modal ── */
+    function openModal(mistake = null) {
+      editingId = mistake ? mistake.id : null;
+      $("#modalTitle").textContent = mistake ? "编辑错题" : "录入新错题";
+      $("#formSubject").value = mistake ? mistake.subject : "数学";
+      $("#formReason").value = mistake ? mistake.reason : "概念不清";
+      $("#formTitle").value = mistake ? mistake.title : "";
+      $("#formTopic").value = mistake ? mistake.topic : "";
+      $("#formYourAnswer").value = mistake ? (mistake.yourAnswer || "") : "";
+      $("#formCorrectAnswer").value = mistake ? (mistake.correctAnswer || "") : "";
+      $("#formAnalysis").value = mistake ? (mistake.analysis || "") : "";
+      $("#formImage").value = "";
+      $("#modalOverlay").classList.add("open");
+    }
+
+    function closeModal() {
+      $("#modalOverlay").classList.remove("open");
+      editingId = null;
+    }
+
+    $("#addMistakeBtn").addEventListener("click", () => openModal());
+    $("#closeModalBtn").addEventListener("click", closeModal);
+    $("#cancelModalBtn").addEventListener("click", closeModal);
+    $("#modalOverlay").addEventListener("click", (e) => { if (e.target === $("#modalOverlay")) closeModal(); });
+
+    $("#saveModalBtn").addEventListener("click", () => {
+      const title = $("#formTitle").value.trim();
+      const topic = $("#formTopic").value.trim();
+      if (!title || !topic) { toast("请至少填写题目标题和知识点"); return; }
+
+      const file = $("#formImage").files[0];
+
+      const save = (imageData = "") => {
+        const record = {
+          id: editingId || Date.now(),
+          subject: $("#formSubject").value,
+          reason: $("#formReason").value,
+          title,
+          topic,
+          yourAnswer: $("#formYourAnswer").value.trim(),
+          correctAnswer: $("#formCorrectAnswer").value.trim(),
+          analysis: $("#formAnalysis").value.trim(),
+          image: imageData || (editingId ? mistakes.find(m => m.id === editingId)?.image || "" : ""),
+          aiAnalysis: editingId ? mistakes.find(m => m.id === editingId)?.aiAnalysis || "" : "",
+          mastered: editingId ? mistakes.find(m => m.id === editingId)?.mastered || false : false
+        };
+
+        if (editingId) {
+          const idx = mistakes.findIndex(m => m.id === editingId);
+          if (idx >= 0) mistakes[idx] = record;
+        } else {
+          mistakes.unshift(record);
+        }
+
+        saveMistakes();
+        renderAll();
+        closeModal();
+        toast(editingId ? "错题已更新" : "错题已保存");
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => save(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        save();
+      }
+    });
+
+    /* ── Card actions ── */
+    $("#mistakeCards").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      const action = btn.dataset.action;
+
+      if (action === "aiAnalyze") {
+        analyzeSingleMistake(id);
+        return;
+      }
+      if (action === "delete") {
+        if (!confirm("确定要删除这道错题吗？")) return;
+        mistakes = mistakes.filter(m => m.id !== id);
+        saveMistakes();
+        renderAll();
+        toast("已删除");
+      } else if (action === "edit") {
+        const m = mistakes.find(m => m.id === id);
+        if (m) openModal(m);
+      } else if (action === "toggle") {
+        const m = mistakes.find(m => m.id === id);
+        if (m) {
+          m.mastered = !m.mastered;
+          saveMistakes();
+          renderAll();
+          toast(m.mastered ? "已标记为掌握" : "已取消掌握标记");
+        }
+      }
+    });
+
+    /* ── Subject filter ── */
+    $("#subjectChips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      activeFilter = chip.dataset.filter;
+      $$("#subjectChips .chip").forEach(c => c.classList.toggle("active", c === chip));
+      renderMistakeCards();
+    });
+
+    /* ── Search ── */
+    $("#searchInput").addEventListener("input", renderMistakeCards);
+
+    /* ── Export JSON ── */
+    $("#exportBtn").addEventListener("click", () => {
+      if (!mistakes.length) { toast("没有数据可导出"); return; }
+      const blob = new Blob([JSON.stringify(mistakes, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `错题导出_${fmtDate(Date.now()).replace(/\./g, "-")}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("导出成功");
+    });
+
+    /* ── Import JSON ── */
+    $("#importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!Array.isArray(data)) throw new Error("格式错误");
+          const valid = data.filter(d => d.title && d.subject);
+          if (!valid.length) { toast("未找到有效错题数据"); return; }
+          const merged = [...valid, ...mistakes];
+          mistakes = merged;
+          saveMistakes();
+          renderAll();
+          toast(`成功导入 ${valid.length} 道错题`);
+        } catch (_) {
+          toast("JSON 格式不正确，请检查文件");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    /* ── Lightbox ── */
+    function openLightbox(src) {
+      $("#lightboxImg").src = src;
+      $("#lightboxOverlay").classList.add("open");
+    }
+
+    /* ── Data fingerprint ── */
+    function getDataFingerprint() {
+      const ids = mistakes.map(m => `${m.id}:${m.mastered ? 1 : 0}:${m.aiAnalysis ? 1 : 0}`).sort().join(",");
+      return `${mistakes.length}|${ids}`;
+    }
+
+    function getAiCache() {
+      try { return JSON.parse(localStorage.getItem(AI_CACHE_KEY) || "{}"); }
+      catch (_) { return {}; }
+    }
+
+    function saveAiCache(tab, text) {
+      const cache = getAiCache();
+      const fp = getDataFingerprint();
+      if (cache._fp !== fp) { cache._fp = fp; cache.data = {}; }
+      cache.data = cache.data || {};
+      cache.data[tab] = text;
+      localStorage.setItem(AI_CACHE_KEY, JSON.stringify(cache));
+    }
+
+    function getCachedAiResult(tab) {
+      const cache = getAiCache();
+      const fp = getDataFingerprint();
+      if (cache._fp === fp && cache.data && cache.data[tab]) {
+        return cache.data[tab];
+      }
+      return null;
+    }
+
+    /* ── Single mistake AI analysis ── */
+    async function analyzeSingleMistake(id) {
+      const apiKey = getApiKey();
+      const provider = getProvider();
+      if (!apiKey) { toast("请先设置 API Key"); return; }
+      const m = mistakes.find(m => m.id === id);
+      if (!m) return;
+
+      const btn = document.querySelector(`[data-action="aiAnalyze"][data-id="${id}"]`);
+      if (btn) { btn.disabled = true; btn.textContent = "分析中..."; }
+
+      const prompt = `作为高考辅导老师，分析这道错题：
+学科: ${m.subject} | 题目: ${m.title} | 知识点: ${m.topic}
+我的答案: ${m.yourAnswer || "无"} | 正确答案: ${m.correctAnswer || "无"}
+错因: ${m.reason}
+我的复盘: ${m.analysis || "无"}
+
+给出简短分析（100字以内）：我错在哪？关键问题？怎么改进？`;
+
+      try {
+        let text;
+        if (provider === "anthropic") {
+          const resp = await fetch("https://api.anthropic.com/v1/messages", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-api-key": apiKey,
+              "anthropic-version": "2023-06-01",
+              "anthropic-dangerous-direct-browser-access": "true"
+            },
+            body: JSON.stringify({
+              model: "claude-sonnet-4-6",
+              max_tokens: 400,
+              messages: [{ role: "user", content: prompt }]
+            })
+          });
+          if (!resp.ok) throw new Error((await resp.json().catch(() => ({}))).error?.message || `请求失败 (${resp.status})`);
+          text = (await resp.json()).content[0].text;
+        } else {
+          const resp = await fetch("https://api.deepseek.com/v1/chat/completions", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
+            body: JSON.stringify({
+              model: "deepseek-chat",
+              max_tokens: 400,
+              messages: [{ role: "user", content: prompt }]
+            })
+          });
+          if (!resp.ok) throw new Error((await resp.json().catch(() => ({}))).error?.message || `请求失败 (${resp.status})`);
+          text = (await resp.json()).choices[0].message.content;
+        }
+
+        m.aiAnalysis = text;
+        saveMistakes();
+        renderAll();
+        toast("AI 分析已保存");
+      } catch (err) {
+        toast("分析失败: " + err.message);
+        if (btn) { btn.disabled = false; btn.textContent = m.aiAnalysis ? "重新 AI 分析" : "AI 分析此题"; }
+      }
+    }
+
+    /* ═══════════ AI Analysis ═══════════ */
+    const API_KEY_STORAGE_DS = "gaokao-deepseek-key";
+    const API_KEY_STORAGE_AN = "gaokao-anthropic-key";
+    const PROVIDER_STORAGE = "gaokao-ai-provider";
+
+    function getProvider() { return localStorage.getItem(PROVIDER_STORAGE) || "deepseek"; }
+    function setProvider(p) { localStorage.setItem(PROVIDER_STORAGE, p); }
+    function getApiKey() {
+      const provider = getProvider();
+      return localStorage.getItem(provider === "anthropic" ? API_KEY_STORAGE_AN : API_KEY_STORAGE_DS) || "";
+    }
+    function setApiKey(k) {
+      const provider = getProvider();
+      localStorage.setItem(provider === "anthropic" ? API_KEY_STORAGE_AN : API_KEY_STORAGE_DS, k);
+    }
+    function clearApiKey() {
+      const provider = getProvider();
+      localStorage.removeItem(provider === "anthropic" ? API_KEY_STORAGE_AN : API_KEY_STORAGE_DS);
+    }
+
+    // Init provider selector and API key input
+    const providerSelect = $("#aiProvider");
+    providerSelect.value = getProvider();
+    $("#apiKeyInput").value = getApiKey();
+    updateApiKeyUI();
+
+    function updateApiKeyUI() {
+      const provider = getProvider();
+      const placeholder = provider === "anthropic"
+        ? "输入 Anthropic API Key（sk-ant-...），仅存本地"
+        : "输入 DeepSeek API Key（sk-...），仅存本地";
+      $("#apiKeyInput").placeholder = placeholder;
+      $("#apiKeyLink").href = provider === "anthropic"
+        ? "https://console.anthropic.com/"
+        : "https://platform.deepseek.com/api_keys";
+      $("#apiKeyLink").textContent = provider === "anthropic"
+        ? "获取 Anthropic API Key →"
+        : "获取 DeepSeek API Key →";
+      $("#aiProviderLabel").textContent = provider === "anthropic" ? "Powered by Claude" : "Powered by DeepSeek";
+    }
+
+    providerSelect.addEventListener("change", () => {
+      setProvider(providerSelect.value);
+      updateApiKeyUI();
+      $("#apiKeyInput").value = getApiKey();
+      $("#aiResult").innerHTML = `
+        <div class="ai-placeholder">
+          已切换到 ${providerSelect.value === "anthropic" ? "Anthropic Claude" : "DeepSeek"}。<br>
+          <button class="primary-btn" id="runAiBtn" style="margin-top:16px;">开始 AI 分析</button>
+        </div>`;
+      $("#runAiBtn").addEventListener("click", () => runAiAnalysis(activeTab));
+    });
+
+    $("#saveApiKeyBtn").addEventListener("click", () => {
+      const key = $("#apiKeyInput").value.trim();
+      if (!key) { toast("请输入 API Key"); return; }
+      if (!key.startsWith("sk-")) { toast("API Key 格式不正确，应以 sk- 开头"); return; }
+      const provider = getProvider();
+      if (provider === "anthropic" && !key.startsWith("sk-ant-")) {
+        toast("Anthropic API Key 应以 sk-ant- 开头"); return;
+      }
+      setApiKey(key);
+      toast("API Key 已保存");
+    });
+    $("#clearApiKeyBtn").addEventListener("click", () => {
+      clearApiKey();
+      $("#apiKeyInput").value = "";
+      toast("API Key 已清除");
+    });
+
+    // Tab switching — check cache first, else prompt to re-analyze
+    $$(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeTab = tab.dataset.tab;
+        $$(".tab").forEach(t => t.classList.toggle("active", t === tab));
+        const cached = getCachedAiResult(activeTab);
+        if (cached) {
+          displayAiResult({ tab: activeTab, text: cached });
+        } else {
+          $("#aiResult").innerHTML = `
+            <div class="ai-placeholder">
+              切换到「${tab.textContent}」视图。<br>
+              <button class="primary-btn" id="runAiBtn" style="margin-top:16px;">开始 AI 分析</button>
+            </div>`;
+          $("#runAiBtn").addEventListener("click", () => runAiAnalysis(activeTab));
+        }
+      });
+    });
+
+    function buildMistakeSummary() {
+      const bySubject = {};
+      const byReason = {};
+      SUBJECTS.forEach(s => { bySubject[s] = 0; });
+      mistakes.forEach(m => {
+        bySubject[m.subject] = (bySubject[m.subject] || 0) + 1;
+        byReason[m.reason] = (byReason[m.reason] || 0) + 1;
+      });
+
+      const sampleSize = Math.min(mistakes.length, 20);
+      // Smart sampling: prioritize unmastered, distribute across subjects
+      const unmastered = mistakes.filter(m => !m.mastered);
+      const mastered = mistakes.filter(m => m.mastered);
+      const sampled = [];
+      const groupedBySubject = {};
+      SUBJECTS.forEach(s => { groupedBySubject[s] = []; });
+      unmastered.forEach(m => { if (groupedBySubject[m.subject]) groupedBySubject[m.subject].push(m); });
+      let idx = 0;
+      while (sampled.length < sampleSize && sampled.length < unmastered.length) {
+        for (const s of SUBJECTS) {
+          if (sampled.length >= sampleSize) break;
+          if (idx < groupedBySubject[s].length) sampled.push(groupedBySubject[s][idx]);
+        }
+        idx++;
+      }
+      for (const m of mastered) {
+        if (sampled.length >= sampleSize) break;
+        sampled.push(m);
+      }
+      const samples = sampled.map(m => ({
+        subject: m.subject,
+        title: m.title,
+        topic: m.topic,
+        reason: m.reason,
+        yourAnswer: m.yourAnswer ? m.yourAnswer.slice(0, 40) : "(未填写)",
+        correctAnswer: m.correctAnswer ? m.correctAnswer.slice(0, 40) : "(未填写)",
+        analysis: m.analysis ? m.analysis.slice(0, 80) : "(未填写)",
+        aiAnalysis: m.aiAnalysis ? m.aiAnalysis.slice(0, 80) : "",
+        mastered: m.mastered
+      }));
+
+      return { total: mistakes.length, bySubject, byReason, samples };
+    }
+
+    function getPromptForTab(tab, summary) {
+      const sampleText = summary.samples.map((m, i) =>
+        `${i+1}. [${m.subject}] ${m.title}
+   知识点: ${m.topic}
+   错因: ${m.reason}
+   错误答案: ${m.yourAnswer}
+   正确答案: ${m.correctAnswer}
+   复盘: ${m.analysis}
+   ${m.aiAnalysis ? `AI简评: ${m.aiAnalysis}\n   ` : ''}已掌握: ${m.mastered ? '是' : '否'}`
+      ).join("\n\n");
+
+      const subjectStats = Object.entries(summary.bySubject)
+        .map(([s, c]) => `${s}: ${c}道`)
+        .join(", ");
+
+      const reasonStats = Object.entries(summary.byReason)
+        .map(([r, c]) => `${r}: ${c}道`)
+        .join(", ");
+
+      const baseInfo = `我是一名高考生，以下是我的错题数据：
+总错题数: ${summary.total} 道
+学科分布: ${subjectStats}
+错因分布: ${reasonStats}
+
+错题样本:
+${sampleText}`;
+
+      const prompts = {
+        diagnosis: `${baseInfo}
+
+作为高考辅导老师，综合诊断：
+1. 整体错题模式与薄弱学科
+2. 错因根因（知识漏洞/思维习惯/其他）
+3. 优先解决的 3 个问题
+4. 3-5 条改进建议
+直接给结论，勿重复题目信息。`,
+
+        weakness: `${baseInfo}
+
+作为高考辅导老师，分析薄弱知识点：
+1. 列出 5-8 个薄弱知识点（按严重程度排序），每个说明为何薄弱
+2. 每个薄弱点给出补救方案（看什么教材章节、练什么题型）
+3. 标注知识点之间的联动关系`,
+
+        plan: `${baseInfo}
+
+作为高考辅导老师，制定 2 周复习计划：
+1. 按优先级分配每天重点、各科时间占比
+2. 每阶段检查点和掌握标准
+3. 考前回顾要点
+务实可执行。`
+      };
+
+      return prompts[tab] || prompts.diagnosis;
+    }
+
+    async function runAiAnalysis(tab) {
+      const apiKey = getApiKey();
+      const provider = getProvider();
+      if (!apiKey) { toast("请先设置 API Key"); return; }
+      if (!mistakes.length) { toast("请先录入错题"); return; }
+
+      const cached = getCachedAiResult(tab);
+      if (cached) {
+        displayAiResult({ tab, text: cached });
+        toast("已加载缓存结果");
+        return;
+      }
+
+      const summary = buildMistakeSummary();
+      const prompt = getPromptForTab(tab, summary);
+
+      $("#runAiBtn").disabled = true;
+      $("#runAiBtn").innerHTML = '<span class="loading"></span>分析中...';
+
+      try {
+        let resp, data, text;
+
+        if (provider === "anthropic") {
+          resp = await fetch("https://api.anthropic.com/v1/messages", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-api-key": apiKey,
+              "anthropic-version": "2023-06-01",
+              "anthropic-dangerous-direct-browser-access": "true"
+            },
+            body: JSON.stringify({
+              model: "claude-sonnet-4-6",
+              max_tokens: 3000,
+              messages: [{ role: "user", content: prompt }]
+            })
+          });
+
+          if (!resp.ok) {
+            const err = await resp.json().catch(() => ({}));
+            throw new Error(err.error?.message || `请求失败 (${resp.status})`);
+          }
+
+          data = await resp.json();
+          text = data.content[0].text;
+        } else {
+          // DeepSeek (OpenAI-compatible)
+          resp = await fetch("https://api.deepseek.com/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${apiKey}`
+            },
+            body: JSON.stringify({
+              model: "deepseek-chat",
+              max_tokens: 4096,
+              messages: [{ role: "user", content: prompt }]
+            })
+          });
+
+          if (!resp.ok) {
+            const err = await resp.json().catch(() => ({}));
+            throw new Error(err.error?.message || `请求失败 (${resp.status})`);
+          }
+
+          data = await resp.json();
+          text = data.choices[0].message.content;
+        }
+
+        saveAiCache(tab, text);
+        displayAiResult({ tab, text });
+      } catch (err) {
+        $("#aiResult").innerHTML = `
+          <div style="color:#c53030;padding:20px;text-align:center;">
+            <strong>分析失败</strong><br>
+            ${escHtml(err.message)}
+            <br><br><button class="small-btn" id="retryAiBtn">重试</button>
+          </div>`;
+        $("#retryAiBtn").addEventListener("click", () => runAiAnalysis(activeTab));
+      } finally {
+        $("#runAiBtn").disabled = false;
+        $("#runAiBtn").textContent = "开始 AI 分析";
+      }
+    }
+
+    function displayAiResult({ tab, text }) {
+      const html = text
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n\n/g, "</p><p>")
+        .replace(/\n/g, "<br>")
+        .replace(/(\d+)\.\s/g, "$1. ");
+
+      $("#aiResult").innerHTML = `
+        <div style="line-height:1.85;">
+          <p>${html}</p>
+        </div>
+        <button class="primary-btn" id="runAiBtn" style="margin-top:16px;">重新分析</button>`;
+      $("#runAiBtn").addEventListener("click", () => runAiAnalysis(activeTab));
+    }
+
+    $("#runAiBtn").addEventListener("click", () => runAiAnalysis(activeTab));
+
+    /* ── Keyboard shortcut ── */
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+        e.preventDefault();
+        $("#searchInput").focus();
+      }
+    });
+
+    /* ── Init ── */
+    renderAll();
+
+    // Update focus advice based on data
+    function updateFocusAdvice() {
+      const advice = $("#focusAdvice");
+      const list = $("#focusList");
+      if (!mistakes.length) {
+        advice.textContent = "录入更多错题后，AI 将根据你的错题分布生成个性化复习建议。";
+        list.innerHTML = `
+          <div class="focus-item"><span>开始录入错题</span><span>→</span></div>
+          <div class="focus-item"><span>导入已有错题数据</span><span>→</span></div>
+          <div class="focus-item"><span>让 AI 帮你诊断</span><span>→</span></div>`;
+        return;
+      }
+
+      const bySubject = {};
+      mistakes.forEach(m => { bySubject[m.subject] = (bySubject[m.subject] || 0) + 1; });
+      const sorted = Object.entries(bySubject).sort((a, b) => b[1] - a[1]);
+      const worst = sorted[0];
+
+      const byReason = {};
+      mistakes.forEach(m => { byReason[m.reason] = (byReason[m.reason] || 0) + 1; });
+      const topReason = Object.entries(byReason).sort((a, b) => b[1] - a[1])[0];
+
+      advice.textContent = `你目前共 ${mistakes.length} 道错题，${worst[0]}最多（${worst[1]}道），主要错因是「${topReason[0]}」。建议优先攻克${worst[0]}的薄弱知识点。`;
+
+      const unmastered = mistakes.filter(m => !m.mastered);
+      const picks = unmastered.sort(() => Math.random() - 0.5).slice(0, 3);
+      list.innerHTML = picks.length ? picks.map(m => `
+        <div class="focus-item">
+          <span>[${m.subject}] ${m.title.slice(0, 18)}${m.title.length > 18 ? '...' : ''}</span>
+          <span>${m.reason}</span>
+        </div>`).join("") : `
+        <div class="focus-item"><span>🎉 所有错题已掌握</span><span>✓</span></div>`;
+    }
+
+    updateFocusAdvice();
+    // Re-update after render
+    const origRenderAll = renderAll;
+    renderAll = function() {
+      origRenderAll();
+      updateFocusAdvice();
+    };
+  </script>
+</body>
+</html>
